@@ -26,7 +26,7 @@ public class BeneficiereAggregate {
     @CommandHandler
     public BeneficiereAggregate(CreateBeneficiereCommand createBeneficiereCommand) {
 
-        if (createBeneficiereCommand.rib().length() != 12) {
+        if (!isValidRib(createBeneficiereCommand.rib())) {
             throw new RibDeBeneficiereNotValid("this rib is not valid : " + createBeneficiereCommand.rib());
         }
 
@@ -47,4 +47,11 @@ public class BeneficiereAggregate {
         this.rib = createBeneficiereEvent.rib();
         this.type = createBeneficiereEvent.type();
     }
+
+
+    private boolean isValidRib(String rib) {
+        return rib != null && rib.matches("//d{24}");
+    }
+
 }
+
