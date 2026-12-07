@@ -4,13 +4,12 @@ import com.enset.beneficiereservice.command.commands.CreateBeneficiereCommand;
 import com.enset.beneficiereservice.command.dtos.BeneficiereRequestDTO;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.axonframework.eventsourcing.eventstore.EventStore;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/api/beneficiere-service/command")
@@ -18,6 +17,7 @@ import java.util.concurrent.CompletableFuture;
 public class BeneficiereCommandController {
 
     private final CommandGateway commandGateway;
+    private final EventStore eventStore;
 
 
     @PostMapping("/create")
@@ -31,6 +31,17 @@ public class BeneficiereCommandController {
         ));
         return res;
     }
+
+    @GetMapping("/events/{beneficiereId}")
+    public Stream<?> eventsStream(@PathVariable String beneficiereId) {
+        return eventStore.readEvents(beneficiereId).asStream();
+    }
+
+    @ExceptionHandler(Exception.class)
+    public String handleAllException(Exception e) {
+        return "exception : " + e.getMessage();
+    }
+
 
 
 }

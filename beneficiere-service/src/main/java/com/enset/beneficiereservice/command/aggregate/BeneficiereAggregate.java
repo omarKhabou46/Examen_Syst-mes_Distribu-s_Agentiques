@@ -1,6 +1,7 @@
 package com.enset.beneficiereservice.command.aggregate;
 
 import com.enset.beneficiereservice.command.commands.CreateBeneficiereCommand;
+import com.enset.beneficiereservice.command.exception.RibDeBeneficiereNotValid;
 import com.enset.beneficiereservice.enumiration.PersonneType;
 import com.enset.beneficiereservice.events.CreateBeneficiereEvent;
 import lombok.AllArgsConstructor;
@@ -24,6 +25,11 @@ public class BeneficiereAggregate {
 
     @CommandHandler
     public BeneficiereAggregate(CreateBeneficiereCommand createBeneficiereCommand) {
+
+        if (createBeneficiereCommand.rib().length() != 12) {
+            throw new RibDeBeneficiereNotValid("this rib is not valid : " + createBeneficiereCommand.rib());
+        }
+
         AggregateLifecycle.apply(new CreateBeneficiereEvent(
                 createBeneficiereCommand.id(),
                 createBeneficiereCommand.nom(),
