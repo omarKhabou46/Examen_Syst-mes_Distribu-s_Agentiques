@@ -21,6 +21,7 @@ public class BeneficiereEventHandler {
                 .prenom(createBeneficiereEvent.prenom())
                 .rib(createBeneficiereEvent.rib())
                 .type(createBeneficiereEvent.type())
+                .solde(createBeneficiereEvent.solde())
                 .build();
         beneficiereRepo.save(beneficiere);
     }

@@ -18,4 +18,5 @@ public class Beneficiere {
     private String rib;
     @Enumerated(value = EnumType.STRING)
     private PersonneType type;
+    private double solde;
 }
