@@ -27,7 +27,8 @@ public class BeneficiereCommandController {
                 requestDTO.nom(),
                 requestDTO.prenom(),
                 requestDTO.rib(),
-                requestDTO.personneType()
+                requestDTO.personneType(),
+                requestDTO.solde()
         ));
         return res;
     }

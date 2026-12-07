@@ -21,6 +21,7 @@ public class BeneficiereAggregate {
     private String prenom;
     private String rib;
     private PersonneType type;
+    private double solde;
 
 
     @CommandHandler
@@ -35,7 +36,8 @@ public class BeneficiereAggregate {
                 createBeneficiereCommand.nom(),
                 createBeneficiereCommand.prenom(),
                 createBeneficiereCommand.rib(),
-                createBeneficiereCommand.type()
+                createBeneficiereCommand.type(),
+                createBeneficiereCommand.solde()
         ));
     }
 
@@ -46,11 +48,12 @@ public class BeneficiereAggregate {
         this.prenom = createBeneficiereEvent.prenom();
         this.rib = createBeneficiereEvent.rib();
         this.type = createBeneficiereEvent.type();
+        this.solde = createBeneficiereEvent.solde();
     }
 
 
     private boolean isValidRib(String rib) {
-        return rib != null && rib.matches("//d{24}");
+        return rib != null && rib.matches("\\d{24}");
     }
 
 }
