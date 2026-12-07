@@ -4,6 +4,9 @@ import com.enset.beneficiereservice.command.commands.CreateBeneficiereCommand;
 import com.enset.beneficiereservice.command.exception.RibDeBeneficiereNotValid;
 import com.enset.beneficiereservice.enumiration.PersonneType;
 import com.enset.beneficiereservice.events.CreateBeneficiereEvent;
+import com.enset.beneficiereservice.query.command.UpdateBenificereCommand;
+import com.enset.sharedEvents.ConfiremedVirement;
+import com.enset.sharedEvents.RejectedVirement;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.axonframework.commandhandling.CommandHandler;
@@ -54,6 +57,25 @@ public class BeneficiereAggregate {
 
     private boolean isValidRib(String rib) {
         return rib != null && rib.matches("\\d{24}");
+    }
+
+
+    @CommandHandler
+    public void handleUpdateBeneficiereCommand(UpdateBenificereCommand updateBenificereCommand) {
+        if (solde <= updateBenificereCommand.montant())  {
+            AggregateLifecycle.apply(new RejectedVirement(updateBenificereCommand.idVirement()));
+            return;
+        }
+        AggregateLifecycle.apply(new ConfiremedVirement(updateBenificereCommand.idVirement(),
+                updateBenificereCommand.beneficiereId(),
+                updateBenificereCommand.idDebitedAccount(),
+                updateBenificereCommand.montant()));
+    }
+
+    @EventSourcingHandler
+    public void handle(ConfiremedVirement confiremedVirement) {
+        this.id = confiremedVirement.idDebitedAccount();
+        this.solde -= confiremedVirement.montant();
     }
 
 }
