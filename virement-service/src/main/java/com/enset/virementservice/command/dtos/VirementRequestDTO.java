@@ -1,7 +1,9 @@
 package com.enset.virementservice.command.dtos;
 
-import com.enset.virementservice.enumiration.EtatVirement;
-import com.enset.virementservice.enumiration.VirementType;
+
+
+import com.enset.sharedEvents.enumiration.EtatVirement;
+import com.enset.sharedEvents.enumiration.VirementType;
 
 import java.time.LocalDateTime;
 

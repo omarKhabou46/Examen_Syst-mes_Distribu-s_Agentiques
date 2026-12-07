@@ -92,6 +92,11 @@
             <!--            </exclusions>-->
         </dependency>
 
+        <dependency>
+            <groupId>com.enset</groupId>
+            <artifactId>shared-events</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>
