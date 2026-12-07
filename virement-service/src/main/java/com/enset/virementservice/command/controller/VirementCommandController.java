@@ -1,5 +1,6 @@
 package com.enset.virementservice.command.controller;
 
+import com.enset.sharedEvents.enumiration.EtatVirement;
 import com.enset.virementservice.command.commands.CreateVirementCommand;
 import com.enset.virementservice.command.dtos.VirementRequestDTO;
 import lombok.RequiredArgsConstructor;
@@ -7,6 +8,7 @@ import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
@@ -29,9 +31,9 @@ public class VirementCommandController {
                 virementRequestDTO.ribOfDebitedAccount(),
                 virementRequestDTO.montant(),
                 virementRequestDTO.desc(),
-                virementRequestDTO.date(),
+                LocalDateTime.now(),
                 virementRequestDTO.type(),
-                virementRequestDTO.etat()
+                EtatVirement.PENDING
         ));
         return send;
     }
