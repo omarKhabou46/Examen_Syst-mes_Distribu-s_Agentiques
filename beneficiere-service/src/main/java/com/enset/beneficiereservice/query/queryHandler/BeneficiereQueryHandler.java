@@ -3,6 +3,7 @@ package com.enset.beneficiereservice.query.queryHandler;
 import com.enset.beneficiereservice.query.dao.BeneficiereRepo;
 import com.enset.beneficiereservice.query.dtos.AllBeneficiereDTO;
 import com.enset.beneficiereservice.query.entity.Beneficiere;
+import com.enset.beneficiereservice.query.exception.BeneficiereNotFoundException;
 import com.enset.beneficiereservice.query.queries.GetAllBeneficiereQuery;
 import com.enset.beneficiereservice.query.queries.GetBeneficiereByIdQuery;
 import lombok.RequiredArgsConstructor;
